@@ -22,6 +22,7 @@ button{background:#1463e6;color:#fff;flex:2}.bar a{background:var(--card);color:
 "use strict";
 const LANGS=["fr","en","es","de","it"],TX={
  vol:["Bouton de volume","Volume control","Control de volumen","Lautstärkeregler","Regolatore volume"],
+ light:["Bouton de rétroéclairage","Backlight button","Botón de retroiluminación","Beleuchtungstaste","Tasto retroilluminazione"],
  jack:["Prise casque","Headphone jack","Toma de auriculares","Kopfhörerbuchse","Presa cuffie"],
  dust:["Carte des poussières","Dust map","Mapa del polvo","Staubkarte","Mappa della polvere"],
  small:["petite","small","pequeña","klein","piccola"],
@@ -83,7 +84,7 @@ function decode(t){
   for(const c of t){acc=(acc<<6|A.indexOf(c))&0xffff;n+=6;if(n>=8){n-=8;o.push(acc>>n&255)}}
   let c=0;for(let i=0;i<N;i++){c^=o[i];for(let j=0;j<8;j++)c=c&128?(c<<1^7)&255:c<<1&255}if(c!==o[N])return null;
   let b=0;const g=k=>{let v=0;for(let i=0;i<k;i++,b++)v|=(o[b>>3]>>(b&7)&1)<<i;return v},many=(m,k)=>Array.from({length:m},()=>g(k));
-  const ver=g(4);if(ver!=={16:1,28:2,46:3,68:4}[N])return null;const r={};if(ver<3){r.lang=g(1);r.type=g(2);g(1)}else{r.lang=g(3);r.type=g(2)}r.px=[];r.ds=[];r.vol=r.jack=r.pv=r.pj=0;r.id=g(16);r.k=many(10,2);r.b=many(10,3);r.e=many(10,2);r.t=many(3,2);r.link=g(2);r.m=many(6,2);r.bat=g(12);r.name="";
+  const ver=g(4);if(ver!=={16:1,28:2,46:3,68:4}[N]&&!(N===68&&ver===5))return null;const r={light:0,pb:0};if(ver<3){r.lang=g(1);r.type=g(2);g(1)}else{r.lang=g(3);r.type=g(2)}r.px=[];r.ds=[];r.vol=r.jack=r.pv=r.pj=0;if(ver===5){r.id=g(14);r.light=g(2)}else r.id=g(16);r.k=many(10,2);r.b=many(10,3);r.e=many(10,2);r.t=many(3,2);r.link=g(2);r.m=many(6,2);if(ver===5){r.bat=g(11);r.pb=g(1)}else r.bat=g(12);r.name="";
   if(ver>1){r.has=g(1);r.pk=many(10,1);r.pe=many(10,1);r.pt=many(3,1);r.pl=g(1);r.name=many(12,6).map(v=>v?"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -./+'&#ÉÈÀÇ"[v-1]||"":"").join("").trim()}
   if(ver>2){const n=Math.min(g(4),8);for(let i=0;i<8;i++){const q=[g(8),g(8),g(1)];if(i<n)r.px.push(q)}}
   if(ver>3){const n=Math.min(g(4),10);for(let i=0;i<10;i++){const q=[g(8),g(8),g(1)];if(i<n)r.ds.push(q)}r.vol=g(2);r.jack=g(2);r.pv=g(1);r.pj=g(1)}
@@ -112,13 +113,13 @@ function makePDF(draw,img){
 // --- resultats en clair
 function rows(r,L){
   const st=v=>v===1?[L.good,"ok"]:v===2?[L.bad,"ko"]:v===3?[L.watch,"warn"]:[L.none,"no"],nk=r.k.filter(v=>v===1).length,en=r.e.filter(v=>v),eb=r.e.filter(v=>v===2).length,ew=r.e.filter(v=>v===3).length;
-  return[[L.keys,nk+"/10",nk===10?"ok":"ko"],[L.scr,...st(r.t[0])],[L.snd,...st(r.t[1])],[L.mem,...st(r.t[2])],...(r.vol||r.pv?[[L.vol,...st(r.vol)]]:[]),...(r.jack||r.pj?[[L.jack,...st(r.jack)]]:[]),[L.link,...st(r.link)],
+  return[[L.keys,nk+"/10",nk===10?"ok":"ko"],[L.scr,...st(r.t[0])],[L.snd,...st(r.t[1])],[L.mem,...st(r.t[2])],...(r.vol||r.pv?[[L.vol,...st(r.vol)]]:[]),...(r.jack||r.pj?[[L.jack,...st(r.jack)]]:[]),...(r.light||r.pb?[[L.light,...st(r.light)]]:[]),[L.link,...st(r.link)],
    [L.endu,en.length?eb?eb+" "+L.bad:ew?ew+" "+L.watch.toLowerCase():en.length+"/10 "+L.good:L.none,en.length?eb?"ko":ew?"warn":"ok":"no"],
    [L.bat,r.bat?Math.floor(r.bat/60)+" h "+String(r.bat%60).padStart(2,"0"):L.none,r.bat?"":"no"]]}
 function before(r,L){if(!r.has)return null;const n=10-r.pk.filter(v=>v).length,p=v=>v?[L.bad,"ko"]:["OK","ok"],e=r.pe.filter(v=>v).length;
-  return[[n+"/10",n===10?"ok":"ko"],p(r.pt[0]),p(r.pt[1]),p(r.pt[2]),...(r.vol||r.pv?[r.pv?[L.bad,"ko"]:["-","no"]]:[]),...(r.jack||r.pj?[r.pj?[L.bad,"ko"]:["-","no"]]:[]),r.pl?[L.bad,"ko"]:["-","no"],e?[e+" "+L.bad,"ko"]:["-","no"],["-","no"]]}
-function fixed(r,L){if(!r.has)return[];const f=[];ORDER.forEach(i=>{if((r.pk[i]||r.pe[i])&&r.k[i]===1&&r.e[i]!==2)f.push(L.k[i])});[L.scr,L.snd,L.mem].forEach((n,i)=>{if(r.pt[i]&&r.t[i]===1)f.push(n)});if(r.pl&&r.link===1)f.push(L.link);if(r.pv&&r.vol===1)f.push(L.vol);if(r.pj&&r.jack===1)f.push(L.jack);return f}
-function faults(r,L){const f=[];ORDER.forEach(i=>{if(r.k[i]!==1)f.push(L.k[i]);else if(r.e[i]===2)f.push(L.k[i]+" ("+L.endu.toLowerCase()+")")});[L.scr,L.snd,L.mem].forEach((n,i)=>{if(r.t[i]!==1)f.push(n)});if(r.link===2)f.push(L.link);if(r.vol===2)f.push(L.vol);if(r.jack===2)f.push(L.jack);return f}
+  return[[n+"/10",n===10?"ok":"ko"],p(r.pt[0]),p(r.pt[1]),p(r.pt[2]),...(r.vol||r.pv?[r.pv?[L.bad,"ko"]:["-","no"]]:[]),...(r.jack||r.pj?[r.pj?[L.bad,"ko"]:["-","no"]]:[]),...(r.light||r.pb?[r.pb?[L.bad,"ko"]:["-","no"]]:[]),r.pl?[L.bad,"ko"]:["-","no"],e?[e+" "+L.bad,"ko"]:["-","no"],["-","no"]]}
+function fixed(r,L){if(!r.has)return[];const f=[];ORDER.forEach(i=>{if((r.pk[i]||r.pe[i])&&r.k[i]===1&&r.e[i]!==2)f.push(L.k[i])});[L.scr,L.snd,L.mem].forEach((n,i)=>{if(r.pt[i]&&r.t[i]===1)f.push(n)});if(r.pl&&r.link===1)f.push(L.link);if(r.pv&&r.vol===1)f.push(L.vol);if(r.pj&&r.jack===1)f.push(L.jack);if(r.pb&&r.light===1)f.push(L.light);return f}
+function faults(r,L){const f=[];ORDER.forEach(i=>{if(r.k[i]!==1)f.push(L.k[i]);else if(r.e[i]===2)f.push(L.k[i]+" ("+L.endu.toLowerCase()+")")});[L.scr,L.snd,L.mem].forEach((n,i)=>{if(r.t[i]!==1)f.push(n)});if(r.link===2)f.push(L.link);if(r.vol===2)f.push(L.vol);if(r.jack===2)f.push(L.jack);if(r.light===2)f.push(L.light);return f}
 const mm=(v,n,t)=>Math.floor((v+.5)*t/n);
 function report(r,L,f){return makePDF(d=>{
   const C={ok:"#14883a",ko:"#c92b32",warn:"#a86400",no:"#7a8294","":"#14182a"},bad=faults(r,L),x0=40,x1=555,T=L.title+(r.id?(L.code==="en"?" #":L.code==="de"?" Nr. ":" n° ")+r.id:"");
