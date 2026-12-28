@@ -13,7 +13,7 @@ h1{font-size:28px;line-height:1.1;margin:4px 0 14px}h2{font-size:17px;margin:22p
 b span{white-space:pre}ul{list-style:none;margin:0;padding:0 14px;background:var(--card);border-radius:14px}li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}li:first-child{border:0}
 li b{font-weight:600;text-align:right}.ok{color:var(--ok)}.ko{color:var(--ko)}.warn{color:var(--warn)}.no{color:var(--mute)}
 label{display:block;margin:0 0 10px;color:var(--mute);font-size:14px}input,textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}textarea{min-height:80px}
-.tip li{display:block}.tip b{display:block;text-align:left}.logo{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:12px}.logo img{width:120px;height:80px;object-fit:contain;background:#fff;border-radius:10px;flex:none}.logo b{display:block;font-weight:600}.logo small{display:block;color:var(--mute);font-size:13px;margin-top:4px}.pick,.logo .soft{display:inline-block;margin:0 14px 0 0;padding:8px 0;min-height:0;color:var(--blue);background:none;font-size:16px;font-weight:400;line-height:1.3;cursor:pointer;text-align:left}.logo [hidden]{display:none}.file{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}.file:focus-visible~small{outline:2px solid var(--blue)}svg{display:block;width:100%}
+.logo{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:12px}.logo img{width:120px;height:80px;object-fit:contain;background:#fff;border-radius:10px;flex:none}.logo b{display:block;font-weight:600}.logo small{display:block;color:var(--mute);font-size:13px;margin-top:4px}.pick,.logo .soft{display:inline-block;margin:0 14px 0 0;padding:8px 0;min-height:0;color:var(--blue);background:none;font-size:16px;font-weight:400;line-height:1.3;cursor:pointer;text-align:left}.logo [hidden]{display:none}.file{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}.file:focus-visible~small{outline:2px solid var(--blue)}svg{display:block;width:100%}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .bar div{max-width:528px;margin:auto;display:flex;gap:10px}button,.bar a{flex:1;min-height:50px;border:0;border-radius:14px;font-family:inherit;font-size:17px;font-weight:600;line-height:50px;text-align:center;text-decoration:none;cursor:pointer}
 button{background:#1463e6;color:#fff;flex:2}.bar a{background:var(--card);color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -29,10 +29,6 @@ const LANGS=["fr","en","es","de","it"],TX={
  cg:["Charge","Charging","Carga","Laden","Ricarica"],
  vch:["chargeur","charger","cargador","Ladegerät","caricatore"],
  vba:["batterie","battery","batería","Akku","batteria"],
- tips:["Conseils de réparation","Repair tips","Consejos de reparación","Reparaturtipps","Consigli di riparazione"],
- pwr:["Alimentation","Power","Alimentación","Stromversorgung","Alimentazione"],
- sho:["Gâchettes L et R","L and R buttons","Botones L y R","L- und R-Taste","Tasti L e R"],
- tip:[["Nettoie l'interrupteur, puis contrôle le connecteur, le fusible et la batterie.", "Console éteinte, nettoie les broches à l'alcool. Sinon, ressoude le port.", "Nettoie les contacts et la membrane à l'alcool. Sinon, change la membrane.", "Nettoie le bouton à l'alcool. Sinon, ressoude-le ou change-le.", "Cherche de l'humidité ou un résidu sous la touche, nettoie et sèche.", "Nettoie sous la croix, puis essaie avec une membrane neuve.", "Nettoie et rebranche la nappe. Un pixel mort impose un autre écran.", "Nettoie le bouton, puis contrôle la nappe et le fusible de l'écran.", "Nettoie la molette et la prise casque. Sinon, change le haut-parleur.", "Un peu de nettoyant contact, puis fais 20 allers-retours.", "Nettoie la prise : son contact interne coupe le haut-parleur.", "Essaie un autre câble, nettoie le port puis contrôle ses soudures.", "Contrôle les soudures du processeur et de la mémoire. Réparation délicate."], ["Clean the power switch, then check the connector, the fuse and the battery.", "Console off, clean the pins with alcohol. If not, resolder the port.", "Clean contacts and membrane with alcohol. If not, replace the membrane.", "Clean the switch with alcohol. If not, resolder or replace it.", "Look for moisture or residue under the key, clean and dry it.", "Clean under the d-pad, then try a new membrane.", "Clean and reseat the ribbon. A dead pixel means a new screen.", "Clean the button, then check the ribbon and the screen fuse.", "Clean the volume wheel and the jack. If not, replace the speaker.", "A little contact cleaner, then move it back and forth 20 times.", "Clean the jack: its inner contact mutes the speaker.", "Try another cable, clean the port, then check its solder joints.", "Check the solder joints of the CPU and memory. A tricky repair."], ["Limpia el interruptor y revisa el conector, el fusible y la batería.", "Con la consola apagada, limpia los pines con alcohol. Si no, resuelda el puerto.", "Limpia contactos y membrana con alcohol. Si no, cambia la membrana.", "Limpia el botón con alcohol. Si no, resuéldalo o cámbialo.", "Busca humedad o restos bajo el botón, limpia y seca.", "Limpia bajo la cruceta y prueba con una membrana nueva.", "Limpia y reconecta el cable plano. Un píxel muerto exige otra pantalla.", "Limpia el botón y revisa el cable y el fusible de la pantalla.", "Limpia la rueda y la toma de cascos. Si no, cambia el altavoz.", "Un poco de limpiacontactos y muévelo 20 veces.", "Limpia la toma: su contacto interno corta el altavoz.", "Prueba otro cable, limpia el puerto y revisa sus soldaduras.", "Revisa las soldaduras del procesador y la memoria. Reparación delicada."], ["Schalter reinigen, dann Buchse, Sicherung und Akku prüfen.", "Konsole aus, Pins mit Alkohol reinigen. Sonst den Anschluss nachlöten.", "Kontakte und Membran mit Alkohol reinigen. Sonst Membran tauschen.", "Taster mit Alkohol reinigen. Sonst nachlöten oder tauschen.", "Unter der Taste nach Feuchtigkeit suchen, reinigen und trocknen.", "Unter dem Kreuz reinigen, dann eine neue Membran testen.", "Flachkabel reinigen, neu einstecken. Tote Pixel: Display tauschen.", "Taste reinigen, dann Flachkabel und Display-Sicherung prüfen.", "Regler und Kopfhörerbuchse reinigen. Sonst Lautsprecher tauschen.", "Etwas Kontaktspray, dann 20-mal hin und her.", "Buchse reinigen: Ihr Kontakt schaltet den Lautsprecher ab.", "Anderes Kabel testen, Port reinigen, dann Lötstellen prüfen.", "Lötstellen von CPU und Speicher prüfen. Schwierige Reparatur."], ["Pulisci l'interruttore, poi controlla connettore, fusibile e batteria.", "Console spenta, pulisci i pin con alcol. Se no, risalda la porta.", "Pulisci contatti e membrana con alcol. Se no, cambia la membrana.", "Pulisci il tasto con alcol. Se no, risaldalo o cambialo.", "Cerca umidità o residui sotto il tasto, pulisci e asciuga.", "Pulisci sotto la croce, poi prova una membrana nuova.", "Pulisci e ricollega il cavo piatto. Pixel morto: serve un altro schermo.", "Pulisci il tasto, poi controlla cavo e fusibile dello schermo.", "Pulisci la rotella e la presa cuffie. Se no, cambia l'altoparlante.", "Un po' di pulisci contatti, poi muovilo 20 volte.", "Pulisci la presa: il contatto interno spegne l'altoparlante.", "Prova un altro cavo, pulisci la porta, poi controlla le saldature.", "Controlla le saldature di CPU e memoria. Riparazione delicata."]],
  pin:["broche","pin","pin","Pin","pin"],
  pins:["broches","pins","pines","Pins","pin"],
  pinNo:["broche non trouvée","pin not found","pin no encontrado","Pin nicht gefunden","pin non trovato"],
@@ -43,6 +39,11 @@ const LANGS=["fr","en","es","de","it"],TX={
  small:["petite","small","pequeña","klein","piccola"],
  large:["grosse","large","grande","groß","grande"],
  dustHint:["Distances depuis le coin en haut à gauche, pour un écran de 61 x 41 mm.","Distances from the top left corner, for a 61 x 41 mm screen.","Distancias desde la esquina superior izquierda, pantalla de 61 x 41 mm.","Abstände von der Ecke oben links, bei einem Display von 61 x 41 mm.","Distanze dall'angolo in alto a sinistra, schermo di 61 x 41 mm."],
+ dustN:["Poussières","Dust","Polvo","Staub","Polvere"],
+ no0:["Aucune","None","Ninguno","Keiner","Nessuna"],
+ one:["Test","Test","Prueba","Test","Test"],
+ tok:["Test OK","Test OK","Prueba OK","Test OK","Test OK"],
+ tko:["Défaut trouvé","Fault found","Defecto encontrado","Fehler gefunden","Difetto trovato"],
  tests:["Tests","Tests","Pruebas","Tests","Test"],
  title:["Rapport de test", "Test report", "Informe de prueba", "Testbericht", "Rapporto di test"],
  before:["Avant", "Before", "Antes", "Vorher", "Prima"],
@@ -101,9 +102,9 @@ function decode(t){
     for(const c of t){acc=(acc<<6|A.indexOf(c))&0xffff;n+=6;if(n>=8){n-=8;o.push(acc>>n&255)}}}
   const r=decode1(o,N);if(!r)return null;
   // supplement : 11 octets apres la fiche
-  Object.assign(r,{gh:0,gm:0,dg:0,dm:0,ld:0,cg:0,led:0,vc:0,vb:0,pgh:0,pdg:0,pld:0,pcg:0});
+  Object.assign(r,{gh:0,gm:0,dg:0,dm:0,ld:0,cg:0,led:0,vc:0,vb:0,pgh:0,pdg:0,pld:0,pcg:0,solo:0,dt:0});
   if(t.length===207){const x=o.slice(69,80);let c=0;for(let i=0;i<10;i++){c^=x[i];for(let j=0;j<8;j++)c=c&128?(c<<1^7)&255:c<<1&255}if(c!==x[10])return null;
-    let b=0;const g=k=>{let v=0;for(let i=0;i<k;i++,b++)v|=(x[b>>3]>>(b&7)&1)<<i;return v};if(g(4)===1&&g(14)===r.id){r.gh=g(2);r.gm=g(10);r.dg=g(2);r.dm=g(8);r.ld=g(2);r.cg=g(2);r.led=g(2);r.vc=g(7);r.vb=g(8);r.pgh=g(1);r.pdg=g(1);r.pld=g(1);r.pcg=g(1)}}
+    let b=0;const g=k=>{let v=0;for(let i=0;i<k;i++,b++)v|=(x[b>>3]>>(b&7)&1)<<i;return v};if(g(4)===1&&g(14)===r.id){r.gh=g(2);r.gm=g(10);r.dg=g(2);r.dm=g(8);r.ld=g(2);r.cg=g(2);r.led=g(2);r.vc=g(7);r.vb=g(8);r.pgh=g(1);r.pdg=g(1);r.pld=g(1);r.pcg=g(1);r.solo=g(5);r.dt=g(1)}}
   return r}
 function decode1(o,N){
   let c=0;for(let i=0;i<N;i++){c^=o[i];for(let j=0;j<8;j++)c=c&128?(c<<1^7)&255:c<<1&255}if(c!==o[N])return null;
@@ -145,41 +146,45 @@ function pinList(r){const l=[];for(let i=0;i<25;i++)if(r.pins>>i&1)l.push(i+6);i
 function pinTxt(r,L){const l=pinList(r);return l.length?(l.length>1||l[0]==="1/4/5/32"?L.pins:L.pin)+" "+l.join(", "):r.pins?L.pinNo:""}
 function pinCell(r,L){const l=pinList(r);return l.length?` (${l.slice(0,5).join(", ")}${l.length>5?"…":""})`:""}
 function cartName(r,L){const t=pinTxt(r,L);return L.cartP+(t?" ("+t+")":"")}
-// tests ajoutes en version 2.62 : seulement ceux qui ont servi
-function XT(r){return[["gh",r.pgh,r.gh],["dg",r.pdg,r.dg],["ld",r.pld,r.ld],["cg",r.pcg,r.cg]].filter(q=>q[1]||q[2])}
+// tests ajoutes en version 2.62 : toujours affiches
+function XT(r){return[["gh",r.pgh,r.gh],["dg",r.pdg,r.dg],["ld",r.pld,r.ld],["cg",r.pcg,r.cg]]}
 const volt=(v,d,L)=>(L.code==="en"?v.toFixed(d):v.toFixed(d).replace(".",","))+" V";
 function voltTxt(r,L){const a=[];if(r.vc)a.push(L.vch+" "+volt(r.vc/10,1,L));if(r.vb)a.push(L.vba+" "+volt((r.vb+249)/100,2,L));return a.length?" ("+a.join(", ")+")":""}
-function advice(r,L){const k=r.k.slice(0,8).some(v=>v!==1)||r.e.some(v=>v===2),s=r.k[8]!==1||r.k[9]!==1,on=[r.ld===2||r.cg===2,r.cart===2,k,s,r.gh===2,r.dg===2,r.t[0]!==1,r.light===2,r.t[1]!==1,r.vol===2,r.jack===2,r.link===2,r.t[2]!==1],n=[L.pwr,L.cartP,L.keys,L.sho,L.gh,L.dg,L.scr,L.light,L.snd,L.vol,L.jack,L.link,L.mem];
-  return on.map((v,i)=>v?[n[i],L.tip[i]]:0).filter(v=>v)}
 // --- resultats en clair
-function rows(r,L){
+// rapport d'un seul test : sa ligne dans le tableau
+const ROW={1:0,2:8,3:9,4:13,5:1,6:7,7:15,8:2,9:5,10:6,11:3,12:12,13:4,14:14,15:10,16:11};
+function rows(r,L){const a=rows0(r,L);return r.solo?[a[ROW[r.solo]]||a[0]]:a}
+const verdict=(r,L,bad)=>r.solo?bad?L.tko:L.tok:bad?L.ko:L.ok;
+function okTxt(r,L){if(!r.solo)return L.okS;const q=rows(r,L)[0];return q[0]+(L.code==="fr"?" : ":": ")+q[1]}
+function rows0(r,L){
   const st=v=>v===1?[L.good,"ok"]:v===2?[L.bad,"ko"]:v===3?[L.watch,"warn"]:[L.none,"no"],nk=r.k.filter(v=>v===1).length,en=r.e.filter(v=>v),eb=r.e.filter(v=>v===2).length,ew=r.e.filter(v=>v===3).length;
-  return[[L.keys,nk+"/10",nk===10?"ok":"ko"],[L.scr,...st(r.t[0])],[L.snd,...st(r.t[1])],[L.mem,...st(r.t[2])],[L.cartP,r.cart===2?L.bad+pinCell(r,L):st(r.cart)[0],st(r.cart)[1]],...(r.vol||r.pv?[[L.vol,...st(r.vol)]]:[]),...(r.jack||r.pj?[[L.jack,...st(r.jack)]]:[]),...(r.light||r.pb?[[L.light,...st(r.light)]]:[]),...XT(r).map(([k,p,v])=>[L[k]+(k==="cg"?voltTxt(r,L):""),v===2&&k==="gh"?L.bad+" ("+ORDER.filter(i=>r.gm>>i&1).map(i=>L.k[i]).slice(0,4).join(", ")+")":st(v)[0],st(v)[1]]),[L.link,...st(r.link)],
+  return[[L.keys,nk+"/10",nk===10?"ok":"ko"],[L.scr,...st(r.t[0])],[L.snd,...st(r.t[1])],[L.mem,...st(r.t[2])],[L.cartP,r.cart===2?L.bad+pinCell(r,L):st(r.cart)[0],st(r.cart)[1]],[L.vol,...st(r.vol)],[L.jack,...st(r.jack)],[L.light,...st(r.light)],...XT(r).map(([k,p,v])=>[L[k]+(k==="cg"?voltTxt(r,L):""),v===2&&k==="gh"?L.bad+" ("+ORDER.filter(i=>r.gm>>i&1).map(i=>L.k[i]).slice(0,4).join(", ")+")":st(v)[0],st(v)[1]]),[L.link,...st(r.link)],
    [L.endu,en.length?eb?eb+" "+L.bad:ew?ew+" "+L.watch.toLowerCase():en.length+"/10 "+L.good:L.none,en.length?eb?"ko":ew?"warn":"ok":"no"],
-   [L.bat,r.bat?Math.floor(r.bat/60)+" h "+String(r.bat%60).padStart(2,"0"):L.none,r.bat?"":"no"]]}
+   [L.bat,r.bat?Math.floor(r.bat/60)+" h "+String(r.bat%60).padStart(2,"0"):L.none,r.bat?"":"no"],
+   [L.dustN,r.ds.length?String(r.ds.length):r.dt?L.no0:L.none,r.ds.length?"warn":r.dt?"ok":"no"]]}
 function before(r,L){if(!r.has)return null;const n=10-r.pk.filter(v=>v).length,p=v=>v?[L.bad,"ko"]:["OK","ok"],e=r.pe.filter(v=>v).length;
-  return[[n+"/10",n===10?"ok":"ko"],p(r.pt[0]),p(r.pt[1]),p(r.pt[2]),r.pc?[L.bad+(r.cart===2?"":pinCell(r,L)),"ko"]:["-","no"],...(r.vol||r.pv?[r.pv?[L.bad,"ko"]:["-","no"]]:[]),...(r.jack||r.pj?[r.pj?[L.bad,"ko"]:["-","no"]]:[]),...(r.light||r.pb?[r.pb?[L.bad,"ko"]:["-","no"]]:[]),...XT(r).map(([k,p])=>p?[L.bad,"ko"]:["-","no"]),r.pl?[L.bad,"ko"]:["-","no"],e?[e+" "+L.bad,"ko"]:["-","no"],["-","no"]]}
+  return[[n+"/10",n===10?"ok":"ko"],p(r.pt[0]),p(r.pt[1]),p(r.pt[2]),r.pc?[L.bad+(r.cart===2?"":pinCell(r,L)),"ko"]:["-","no"],r.pv?[L.bad,"ko"]:["-","no"],r.pj?[L.bad,"ko"]:["-","no"],r.pb?[L.bad,"ko"]:["-","no"],...XT(r).map(([k,p])=>p?[L.bad,"ko"]:["-","no"]),r.pl?[L.bad,"ko"]:["-","no"],e?[e+" "+L.bad,"ko"]:["-","no"],["-","no"],["-","no"]]}
 function fixed(r,L){if(!r.has)return[];const f=[];ORDER.forEach(i=>{if((r.pk[i]||r.pe[i])&&r.k[i]===1&&r.e[i]!==2)f.push(L.k[i])});[L.scr,L.snd,L.mem].forEach((n,i)=>{if(r.pt[i]&&r.t[i]===1)f.push(n)});if(r.pl&&r.link===1)f.push(L.link);if(r.pv&&r.vol===1)f.push(L.vol);if(r.pj&&r.jack===1)f.push(L.jack);if(r.pb&&r.light===1)f.push(L.light);if(r.pc&&r.cart===1)f.push(cartName(r,L));XT(r).forEach(([k,p,v])=>{if(p&&v===1)f.push(L[k])});return f}
-function faults(r,L){const f=[];ORDER.forEach(i=>{if(r.k[i]!==1)f.push(L.k[i]);else if(r.e[i]===2)f.push(L.k[i]+" ("+L.endu.toLowerCase()+")")});[L.scr,L.snd,L.mem].forEach((n,i)=>{if(r.t[i]!==1)f.push(n)});if(r.link===2)f.push(L.link);if(r.vol===2)f.push(L.vol);if(r.jack===2)f.push(L.jack);if(r.light===2)f.push(L.light);if(r.cart===2)f.push(cartName(r,L));XT(r).forEach(([k,p,v])=>{if(v===2)f.push(L[k])});return f}
+function faults(r,L){const f=[],B=r.solo?v=>v===2:v=>v!==1;ORDER.forEach(i=>{if(B(r.k[i]))f.push(L.k[i]);else if(r.e[i]===2)f.push(L.k[i]+" ("+L.endu.toLowerCase()+")")});[L.scr,L.snd,L.mem].forEach((n,i)=>{if(B(r.t[i]))f.push(n)});if(r.link===2)f.push(L.link);if(r.vol===2)f.push(L.vol);if(r.jack===2)f.push(L.jack);if(r.light===2)f.push(L.light);if(r.cart===2)f.push(cartName(r,L));XT(r).forEach(([k,p,v])=>{if(v===2)f.push(L[k])});return f}
 const mm=(v,n,t)=>Math.floor((v+.5)*t/n);
 function report(r,L,f){return makePDF(d=>{
   const C={ok:"#14883a",ko:"#c92b32",warn:"#a86400",no:"#7a8294","":"#14182a"},bad=faults(r,L),x0=40,x1=555,T=L.title+(r.id?(L.code==="en"?" #":L.code==="de"?" Nr. ":" n° ")+r.id:"");
   d.box(0,0,595,92,0,"#1463e6");let tx=x0;if(f.img){const k=Math.min(165/f.img.w,62/f.img.h),w=f.img.w*k,h=f.img.h*k;d.box(x0-4,46-h/2-4,w+12,h+8,8,f.img.c);d.img(x0+2,46-h/2,w,h);tx=x0+w+22}d.text(T,tx,46,22,"#ffffff",1);d.text("ReproGaming",tx,66,12,"#d5e5ff");d.text(f.date,x1,46,12,"#ffffff",0,1);
-  let y=108;d.box(x0,y,515,54,10,bad.length?"#cf2f36":"#178a42");d.text(bad.length?L.ko:L.ok,x0+18,y+24,18,"#ffffff",1);
-  const fx=fixed(r,L),bf=before(r,L);let ft=bad.length?L.koS+bad.join(", "):fx.length?L.fixed+fx.join(", "):L.okS;if(d.w(ft,11)>480){while(d.w(ft+"…",11)>480)ft=ft.slice(0,-1);ft+="…"}d.text(ft,x0+18,y+42,11,"#ffffff");
+  let y=108;d.box(x0,y,515,54,10,bad.length?"#cf2f36":"#178a42");d.text(verdict(r,L,bad.length),x0+18,y+24,18,"#ffffff",1);
+  const fx=fixed(r,L),bf=before(r,L);let ft=bad.length?L.koS+bad.join(", "):fx.length?L.fixed+fx.join(", "):okTxt(r,L);if(d.w(ft,11)>480){while(d.w(ft+"…",11)>480)ft=ft.slice(0,-1);ft+="…"}d.text(ft,x0+18,y+42,11,"#ffffff");
   y=188;const kv=[[L.con,L.mods[r.model]||L.type[r.type]||L.type[0]]];if(f.name)kv.unshift([L.name,f.name]);
   for(const[a,b]of kv){d.text(a,x0,y,10,"#5f687e");d.wrap(b,11,310).slice(0,2).forEach((l,i)=>d.text(l,245,y+i*14,11,"#14182a",1));y+=20}
-  y+=10;d.text(L.tests,x0,y,14,"#14182a",1);if(bf){d.text(L.before,430,y,9,"#5f687e",0,1);d.text(L.after,x1-4,y,9,"#5f687e",0,1)}y+=8;
-  const rw=rows(r,L),rh=Math.max(14,rw.length>7?147/rw.length:21),rb=(rh+7.4)/2,rz=rw.length>10?10:11;rw.forEach(([a,b,c],i)=>{d.line([[x0,y],[x1,y]],"#dde2ec",.7);d.text(a,x0+4,y+rb,rz);if(bf)d.text(bf[i][0],430,y+rb,rz,C[bf[i][1]],0,1);d.text(b,x1-4,y+rb,rz,C[c],1,1);y+=rh});
-  y+=20;const ky=y;d.text(L.keys,x0,y,14,"#14182a",1);y+=16;const cx=[x0+4,112,196,250];[L.btn,L.state,L.re,L.endu].forEach((h,i)=>d.text(h,cx[i],y,9,"#5f687e"));y+=6;
-  for(const i of ORDER){d.line([[x0,y],[336,y]],"#dde2ec",.7);d.text(L.k[i],cx[0],y+12,10,"#14182a",1);const o=r.k[i]===1;if(r.has&&r.pk[i]&&o){d.text(L.bad,cx[1],y+12,10,C.ko);const w=cx[1]+d.w(L.bad,10)+5;d.line([[w,y+8.5],[w+9,y+8.5]],"#5f687e",1);d.line([[w+6,y+6],[w+9,y+8.5],[w+6,y+11]],"#5f687e",1);d.text("OK",w+15,y+12,10,C.ok)}else d.text(o?L.resp:L.dead,cx[1],y+12,10,o?C.ok:C.ko);
-    d.text(r.b[i]?r.b[i]===7?"7+":String(r.b[i]):"0",cx[2],y+12,10,r.b[i]?C.warn:C[""]);const e=r.e[i];d.text(e===1?L.good:e===2?L.bad:e===3?L.watch:"-",cx[3],y+12,10,e===1?C.ok:e===2?C.ko:e===3?C.warn:C.no);y+=17}
-  let my=ky;d.text(L.mem,364,my,14,"#14182a",1);my+=22;["EWRAM 256 Ko","IWRAM 32 Ko","VRAM 96 Ko","PALETTE","OAM",L.cart].forEach((n,i)=>{if(L.code!=="fr")n=n.replace("Ko","KB");d.line([[364,my],[x1,my]],"#dde2ec",.7);const v=r.m[i];d.text(n,368,my+13,10);d.text(v===1?L.good:v===2?L.bad:"-",x1-4,my+13,10,v===1?C.ok:v===2?C.ko:C.no,1,1);my+=19});
+  y+=10;d.text(r.solo?L.one:L.tests,x0,y,14,"#14182a",1);if(bf){d.text(L.before,430,y,9,"#5f687e",0,1);d.text(L.after,x1-4,y,9,"#5f687e",0,1)}y+=8;
+  const rw=rows(r,L),rh=r.solo?24:r.px.length||r.ds.length?12.6:15,rb=(rh+7)/2,rz=r.solo?12:rh>13?10.5:9.5;rw.forEach(([a,b,c],i)=>{d.line([[x0,y],[x1,y]],"#dde2ec",.7);d.text(a,x0+4,y+rb,rz);if(bf)d.text(bf[i][0],430,y+rb,rz,C[bf[i][1]],0,1);d.text(b,x1-4,y+rb,rz,C[c],1,1);y+=rh});
+  y+=20;const ky=y,mx=r.solo?-324:0;if(!r.solo||r.solo===1||r.solo===4){d.text(L.keys,x0,y,14,"#14182a",1);y+=16;const cx=[x0+4,112,196,250];[L.btn,L.state,L.re,L.endu].forEach((h,i)=>d.text(h,cx[i],y,9,"#5f687e"));y+=6;
+  for(const i of ORDER){d.line([[x0,y],[336,y]],"#dde2ec",.7);d.text(L.k[i],cx[0],y+12,10,"#14182a",1);const o=r.k[i]===1;if(r.has&&r.pk[i]&&o){d.text(L.bad,cx[1],y+12,10,C.ko);const w=cx[1]+d.w(L.bad,10)+5;d.line([[w,y+8.5],[w+9,y+8.5]],"#5f687e",1);d.line([[w+6,y+6],[w+9,y+8.5],[w+6,y+11]],"#5f687e",1);d.text("OK",w+15,y+12,10,C.ok)}else d.text(o?L.resp:r.solo&&!r.k[i]?"-":L.dead,cx[1],y+12,10,o?C.ok:r.solo&&!r.k[i]?C.no:C.ko);
+    d.text(r.b[i]?r.b[i]===7?"7+":String(r.b[i]):"0",cx[2],y+12,10,r.b[i]?C.warn:C[""]);const e=r.e[i];d.text(e===1?L.good:e===2?L.bad:e===3?L.watch:"-",cx[3],y+12,10,e===1?C.ok:e===2?C.ko:e===3?C.warn:C.no);y+=15.5}}
+  let my=ky;const mr=x1+mx;if(!r.solo||r.solo===11){d.text(L.mem,364+mx,my,14,"#14182a",1);my+=22;["EWRAM 256 Ko","IWRAM 32 Ko","VRAM 96 Ko","PALETTE","OAM",L.cart].forEach((n,i)=>{if(L.code!=="fr")n=n.replace("Ko","KB");d.line([[364+mx,my],[mr,my]],"#dde2ec",.7);const v=r.m[i];d.text(n,368+mx,my+13,10);d.text(v===1?L.good:v===2?L.bad:"-",mr-4,my+13,10,v===1?C.ok:v===2?C.ko:C.no,1,1);my+=19})}
   // le connecteur : les broches a nettoyer en rouge
-  {my+=12;const ct=r.cart===2?[L.bad,C.ko]:r.cart?[L.good,C.ok]:[L.none,C.no];d.text(L.cartP,364,my,10,"#5f687e");d.text(ct[0],x1-4,my,10,ct[1],1,1);const l=pinList(r),z=l[0]==="1/4/5/32";
-    for(let i=1;i<33;i++){const on=z?[1,4,5,32].includes(i):l.includes(i);d.box(364+(i-1)*5.95,my+6,4.4,on?17:13,1,on?(r.cart===2?"#d42f36":"#e08a00"):r.cart?"#6fbf86":"#c5ccda")}
-    [1,8,16,24,32].forEach(i=>d.text(String(i),364+(i-1)*5.95+2.2,my+32,7,"#5f687e",0,.5));my+=34}
-  const foot=()=>{d.line([[x0,808],[x1,808]],"#dde2ec",.7);d.text(L.made,x0,823,9,"#7a8294")};
+  if(!r.solo||r.solo===13){const Z=r.solo?515/191:1,X=i=>(r.solo?x0:364)+(i-1)*5.95*Z,xr=r.solo?x1:x1;my+=12;const ct=r.cart===2?[L.bad,C.ko]:r.cart?[L.good,C.ok]:[L.none,C.no];d.text(L.cartP,X(1),my,10,"#5f687e");d.text(ct[0],x1-4,my,10,ct[1],1,1);const l=pinList(r),z=l[0]==="1/4/5/32";
+    for(let i=1;i<33;i++){const on=z?[1,4,5,32].includes(i):l.includes(i);d.box(X(i),my+6,4.4*Z,(on?17:13)*(r.solo?2:1),1,on?(r.cart===2?"#d42f36":"#e08a00"):r.cart?"#6fbf86":"#c5ccda")}
+    [1,8,16,24,32].forEach(i=>d.text(String(i),X(i)+2.2*Z,my+(r.solo?52:32),r.solo?9:7,"#5f687e",0,.5));my+=r.solo?54:34}
+  const foot=()=>{d.line([[x0,808],[x1,808]],"#dde2ec",.7);d.text(L.made+"  ·  2.64",x0,823,9,"#7a8294")};
   y=Math.max(y,my)+24;
   // cartes cote a cote
   const map=(X,t,l,num,lab)=>{d.text(t,X,y,14,"#14182a",1);const w=132,h=88,Y=y+10;d.box(X,Y,w,h,5,"#14182a");d.box(X+3.5,Y+3.5,w-7,h-7,2,"#e9edf5");
@@ -190,8 +195,6 @@ function report(r,L,f){return makePDF(d=>{
   if(r.ds.length)map(both?x0+262:x0,L.dust,r.ds,1,(a,b,k)=>`${mm(a,240,61)} x ${mm(b,160,41)} mm, ${k?L.large:L.small}`);
   if(r.px.length||r.ds.length)y+=126;
   if(r.ds.length){d.text(L.dustHint,x0,y-8,8,"#7a8294");y+=12}
-  const tp=advice(r,L);if(tp.length){const W=d.w;const need=t=>d.wrap(t[1],10,365).length*12.5+4;if(y+16+need(tp[0])>796){foot();d.page();y=60}
-    d.text(L.tips,x0,y,14,"#14182a",1);y+=17;for(const t of tp){if(y+need(t)>802){foot();d.page();y=60}d.text(t[0],x0,y,10,"#14182a",1);for(const l of d.wrap(t[1],10,365)){d.text(l,190,y,10);y+=12.5}y+=4}y+=12}
   if(f.note){let ls=d.wrap(f.note,11,515);if(y+18+Math.min(ls.length,3)*14>800){foot();d.page();y=60}
     d.text(L.note,x0,y,14,"#14182a",1);y+=18;for(const l of ls){if(y>798){foot();d.page();y=60}d.text(l,x0,y,11);y+=14}}
   foot();return T},f.img)}
@@ -214,9 +217,8 @@ function start(){
   const list=a=>$("ul",{},...a.map(([n,v,c,p])=>$("li",{},n,$("b",{},...(p?[$("span",{className:p[1],textContent:p[0]}),$("span",{className:"no",textContent:"  →  "})]:[]),$("span",{className:c,textContent:v})))));
   const now=new Date(),iso=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(v=>String(v).padStart(2,"0")).join("-");
   const name=$("input",{id:"nom",value:r.name,autocomplete:"off",maxLength:80}),date=$("input",{id:"date",type:"date",value:iso}),note=$("textarea",{id:"notes",maxLength:1200});
-  m.append($("h1",{textContent:T}),...(r.model?[$("p",{className:"no",textContent:L.mods[r.model]})]:[]),$("div",{className:"v"+(bad.length?" ko":"")},bad.length?L.ko:L.ok,$("small",{textContent:bad.length?L.koS+bad.join(", "):fixed(r,L).length?L.fixed+fixed(r,L).join(", "):L.okS})),
+  m.append($("h1",{textContent:T}),...(r.model?[$("p",{className:"no",textContent:L.mods[r.model]})]:[]),$("div",{className:"v"+(bad.length?" ko":"")},verdict(r,L,bad.length),$("small",{textContent:bad.length?L.koS+bad.join(", "):fixed(r,L).length?L.fixed+fixed(r,L).join(", "):okTxt(r,L)})),
     $("h2",{textContent:L.info}),$("label",{},L.name,name),$("label",{},L.date,date),$("label",{},L.note,note),logoBox(L,()=>build()),$("h2",{textContent:L.tests}),list(rows(r,L).map((q,i)=>r.has?[q[0],q[1],q[2],before(r,L)[i]]:q)));
-  const tp=advice(r,L);if(tp.length)m.append($("h2",{textContent:L.tips}),$("ul",{className:"tip"},...tp.map(t=>$("li",{},$("b",{textContent:t[0]}),$("span",{textContent:t[1]})))));
   const svg=(t,l,num,lab)=>{const S="http://www.w3.org/2000/svg",v=document.createElementNS(S,"svg");v.setAttribute("viewBox","-6 -6 252 172");v.setAttribute("role","img");v.setAttribute("aria-label",t);
     const add=(q,o,x)=>{const e=document.createElementNS(S,q);for(const k in o)e.setAttribute(k,o[k]);if(x)e.textContent=x;v.append(e)};add("rect",{x:-6,y:-6,width:252,height:172,rx:9,fill:"#14182a"});add("rect",{x:0,y:0,width:240,height:160,rx:2,fill:"#e9edf5"});
     l.forEach(([a,b,k],i)=>{add("circle",{cx:a+.5,cy:b+.5,r:num?(k?5:3.4):3.2,fill:!k===!num?"#d42f36":"#e08a00",stroke:"#fff","stroke-width":1.2});if(num)add("text",{x:a>215?a-7:a+7,y:Math.min(b+3.5,157),"font-size":10,"font-weight":700,fill:"#14182a","text-anchor":a>215?"end":"start"},String(i+1))});
