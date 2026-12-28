@@ -176,8 +176,8 @@ function report(r,L,f){return makePDF(d=>{
     d.text(r.b[i]?r.b[i]===7?"7+":String(r.b[i]):"0",cx[2],y+12,10,r.b[i]?C.warn:C[""]);const e=r.e[i];d.text(e===1?L.good:e===2?L.bad:e===3?L.watch:"-",cx[3],y+12,10,e===1?C.ok:e===2?C.ko:e===3?C.warn:C.no);y+=17}
   let my=ky;d.text(L.mem,364,my,14,"#14182a",1);my+=22;["EWRAM 256 Ko","IWRAM 32 Ko","VRAM 96 Ko","PALETTE","OAM",L.cart].forEach((n,i)=>{if(L.code!=="fr")n=n.replace("Ko","KB");d.line([[364,my],[x1,my]],"#dde2ec",.7);const v=r.m[i];d.text(n,368,my+13,10);d.text(v===1?L.good:v===2?L.bad:"-",x1-4,my+13,10,v===1?C.ok:v===2?C.ko:C.no,1,1);my+=19});
   // le connecteur : les broches a nettoyer en rouge
-  if(r.cart||r.pc){my+=12;d.text(L.cartP,364,my,10,"#5f687e");d.text(r.cart===2?L.bad:L.good,x1-4,my,10,r.cart===2?C.ko:C.ok,1,1);const l=pinList(r),z=l[0]==="1/4/5/32";
-    for(let i=1;i<33;i++){const on=z?[1,4,5,32].includes(i):l.includes(i);d.box(364+(i-1)*5.95,my+6,4.4,on?17:13,1,on?(r.cart===2?"#d42f36":"#e08a00"):"#c5ccda")}
+  {my+=12;const ct=r.cart===2?[L.bad,C.ko]:r.cart?[L.good,C.ok]:[L.none,C.no];d.text(L.cartP,364,my,10,"#5f687e");d.text(ct[0],x1-4,my,10,ct[1],1,1);const l=pinList(r),z=l[0]==="1/4/5/32";
+    for(let i=1;i<33;i++){const on=z?[1,4,5,32].includes(i):l.includes(i);d.box(364+(i-1)*5.95,my+6,4.4,on?17:13,1,on?(r.cart===2?"#d42f36":"#e08a00"):r.cart?"#6fbf86":"#c5ccda")}
     [1,8,16,24,32].forEach(i=>d.text(String(i),364+(i-1)*5.95+2.2,my+32,7,"#5f687e",0,.5));my+=34}
   const foot=()=>{d.line([[x0,808],[x1,808]],"#dde2ec",.7);d.text(L.made,x0,823,9,"#7a8294")};
   y=Math.max(y,my)+24;
