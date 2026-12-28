@@ -12,8 +12,9 @@ h1{font-size:28px;line-height:1.1;margin:4px 0 14px}h2{font-size:17px;margin:22p
 .v{border-radius:18px;padding:18px;color:#fff;font-weight:700;font-size:22px;background:#178a42}.v.ko{background:#cf2f36;color:#fff}.v small{display:block;font-weight:400;font-size:15px;margin-top:3px}
 b span{white-space:pre}ul{list-style:none;margin:0;padding:0 14px;background:var(--card);border-radius:14px}li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}li:first-child{border:0}
 li b{font-weight:600;text-align:right}.ok{color:var(--ok)}.ko{color:var(--ko)}.warn{color:var(--warn)}.no{color:var(--mute)}
-label{display:block;margin:0 0 10px;color:var(--mute);font-size:14px}input,textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}textarea{min-height:80px}
+label{display:block;margin:0 0 10px;color:var(--mute);font-size:14px}input,textarea,select{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}textarea{min-height:80px}
 .logo{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:12px}.logo img{width:120px;height:80px;object-fit:contain;background:#fff;border-radius:10px;flex:none}.logo b{display:block;font-weight:600}.logo small{display:block;color:var(--mute);font-size:13px;margin-top:4px}.pick,.logo .soft{display:inline-block;margin:0 14px 0 0;padding:8px 0;min-height:0;color:var(--blue);background:none;font-size:16px;font-weight:400;line-height:1.3;cursor:pointer;text-align:left}.logo [hidden]{display:none}.file{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}.file:focus-visible~small{outline:2px solid var(--blue)}svg{display:block;width:100%}
+.pht{margin:0 0 12px}.pht>div{width:100%}.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.ph button{position:relative;padding:0;min-height:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--line)}.logo .ph img{width:100%;height:100%;object-fit:cover;border-radius:0;background:none;display:block}.ph span{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:14px;background:#000a;color:#fff;font-size:20px;line-height:27px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .bar div{max-width:528px;margin:auto;display:flex;gap:10px}button,.bar a{flex:1;min-height:50px;border:0;border-radius:14px;font-family:inherit;font-size:17px;font-weight:600;line-height:50px;text-align:center;text-decoration:none;cursor:pointer}
 button{background:#1463e6;color:#fff;flex:2}.bar a{background:var(--card);color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -44,6 +45,17 @@ const LANGS=["fr","en","es","de","it"],TX={
  one:["Test","Test","Prueba","Test","Test"],
  tok:["Test OK","Test OK","Prueba OK","Test OK","Test OK"],
  tko:["Défaut trouvé","Fault found","Defecto encontrado","Fehler gefunden","Difetto trovato"],
+ ser:["Numéro de série","Serial number","Número de serie","Seriennummer","Numero di serie"],
+ shell:["État de la coque","Shell condition","Estado de la carcasa","Zustand des Gehäuses","Stato della scocca"],
+ shellN:["Précision sur la coque","Shell details","Detalles de la carcasa","Details zum Gehäuse","Dettagli sulla scocca"],
+ shellP:["Rayures, coque remplacée...","Scratches, replaced shell...","Arañazos, carcasa cambiada...","Kratzer, Gehäuse ersetzt...","Graffi, scocca sostituita..."],
+ shells:[["Neuve","Très bon état","Bon état","Usée","Abîmée"],["New","Very good","Good","Worn","Damaged"],["Nueva","Muy buen estado","Buen estado","Desgastada","Dañada"],["Neu","Sehr gut","Gut","Abgenutzt","Beschädigt"],["Nuova","Ottimo stato","Buono stato","Usurata","Danneggiata"]],
+ notSet:["Ne pas indiquer","Leave out","No indicar","Nicht angeben","Non indicare"],
+ photos:["Photos","Photos","Fotos","Fotos","Foto"],
+ addPh:["Ajouter des photos","Add photos","Añadir fotos","Fotos hinzufügen","Aggiungi foto"],
+ delPh:["Retirer la photo","Remove photo","Quitar la foto","Foto entfernen","Rimuovi foto"],
+ phHint:["6 photos au maximum. Elles restent sur ce téléphone et vont seulement dans le PDF.","Up to 6 photos. They stay on this phone and only go into the PDF.","6 fotos como máximo. Se quedan en este móvil y solo van al PDF.","Höchstens 6 Fotos. Sie bleiben auf diesem Handy und kommen nur ins PDF.","Al massimo 6 foto. Restano su questo telefono e vanno solo nel PDF."],
+ phBad:["Une photo n'a pas pu être lue.","One photo could not be read.","No se pudo leer una foto.","Ein Foto konnte nicht gelesen werden.","Una foto non è leggibile."],
  tests:["Tests","Tests","Pruebas","Tests","Test"],
  title:["Rapport de test", "Test report", "Informe de prueba", "Testbericht", "Rapporto di test"],
  before:["Avant", "Before", "Antes", "Vorher", "Prima"],
@@ -121,7 +133,7 @@ function decode1(o,N){
   if(ver>3){const n=Math.min(g(4),10);for(let i=0;i<10;i++){const q=[g(8),g(8),g(1)];if(i<n)r.ds.push(q)}r.vol=g(2);r.jack=g(2);r.pv=g(1);r.pj=g(1)}
   return r}
 // --- mini generateur PDF (A4, polices Helvetica integrees)
-function makePDF(draw,img){
+function makePDF(draw,imgs){
   const cv=document.createElement("canvas").getContext("2d"),pages=[[]];let ops=pages[0];
   const rgb=h=>[1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(" ");
   const CP={"€":128,"‚":130,"„":132,"…":133,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151,"Œ":140,"œ":156,"™":153};
@@ -131,13 +143,13 @@ function makePDF(draw,img){
     text(s,x,y,z,c="#14182a",b=0,al=0){if(al)x-=d.w(s,z,b)*al;ops.push(`BT /F${b?2:1} ${z} Tf ${rgb(c)} rg ${n(x)} ${n(Y(y))} Td (${enc(s)}) Tj ET`)},
     line(p,c,w=1){ops.push(`${rgb(c)} RG ${w} w 1 J 1 j ${p.map((q,i)=>n(q[0])+" "+n(Y(q[1]))+(i?" l":" m")).join(" ")} S`)},
     box(x,y,w,h,r,c){const k=r*.5523,a=Y(y),b=Y(y+h),X=x+w;ops.push(`${rgb(c)} rg ${n(x+r)} ${n(a)} m ${n(X-r)} ${n(a)} l ${n(X-r+k)} ${n(a)} ${n(X)} ${n(a-r+k)} ${n(X)} ${n(a-r)} c ${n(X)} ${n(b+r)} l ${n(X)} ${n(b+r-k)} ${n(X-r+k)} ${n(b)} ${n(X-r)} ${n(b)} c ${n(x+r)} ${n(b)} l ${n(x+r-k)} ${n(b)} ${n(x)} ${n(b+r-k)} ${n(x)} ${n(b+r)} c ${n(x)} ${n(a-r)} l ${n(x)} ${n(a-r+k)} ${n(x+r-k)} ${n(a)} ${n(x+r)} ${n(a)} c f`)},
-    img(x,y,w,h){ops.push(`q ${n(w)} 0 0 ${n(h)} ${n(x)} ${n(Y(y+h))} cm /Im Do Q`)},
+    img(x,y,w,h,i=0){ops.push(`q ${n(w)} 0 0 ${n(h)} ${n(x)} ${n(Y(y+h))} cm /I${i} Do Q`)},
     circle(x,y,r,c){d.box(x-r,y-r,2*r,2*r,r,c)},
     wrap(s,z,W){const out=[];for(const para of s.split("\n")){let l="";for(let w of para.split(" ")){while(d.w(w,z)>W){let i=w.length;while(d.w(w.slice(0,i),z)>W)i--;if(l){out.push(l);l=""}out.push(w.slice(0,i));w=w.slice(i)}if(d.w(l?l+" "+w:w,z)>W){out.push(l);l=w}else l=l?l+" "+w:w}out.push(l)}return out}};
-  const title=draw(d),F=f=>`<</Type/Font/Subtype/Type1/BaseFont/${f}/Encoding/WinAnsiEncoding>>`,first=img?7:6;
+  const title=draw(d),F=f=>`<</Type/Font/Subtype/Type1/BaseFont/${f}/Encoding/WinAnsiEncoding>>`,first=6+imgs.length;
   const obj=["<</Type/Catalog/Pages 2 0 R>>",`<</Type/Pages/Kids[${pages.map((_,i)=>first+2*i+" 0 R").join(" ")}]/Count ${pages.length}>>`,F("Helvetica"),F("Helvetica-Bold"),`<</Title(${enc(title)})/Creator(REPROTEST)>>`];
-  if(img)obj.push(`<</Type/XObject/Subtype/Image/Width ${img.w}/Height ${img.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.d.length}>>\nstream\n${img.d}\nendstream`);
-  pages.forEach((q,i)=>{const st=q.join("\n");obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${first+2*i+1} 0 R/Resources<</Font<</F1 3 0 R/F2 4 0 R>>${img?"/XObject<</Im 6 0 R>>":""}>>>>`,`<</Length ${st.length}>>\nstream\n${st}\nendstream`)});
+  for(const img of imgs)obj.push(`<</Type/XObject/Subtype/Image/Width ${img.w}/Height ${img.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.d.length}>>\nstream\n${img.d}\nendstream`);
+  pages.forEach((q,i)=>{const st=q.join("\n");obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${first+2*i+1} 0 R/Resources<</Font<</F1 3 0 R/F2 4 0 R>>${imgs.length?"/XObject<<"+imgs.map((_,i)=>`/I${i} ${6+i} 0 R`).join("")+">>":""}>>>>`,`<</Length ${st.length}>>\nstream\n${st}\nendstream`)});
   let p="%PDF-1.4\n";const off=[];obj.forEach((o,i)=>{off.push(p.length);p+=`${i+1} 0 obj\n${o}\nendobj\n`});const x=p.length;
   p+=`xref\n0 ${obj.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size ${obj.length+1}/Root 1 0 R/Info 5 0 R>>\nstartxref\n${x}\n%%EOF`;
   return new Blob([Uint8Array.from(p,c=>c.charCodeAt(0))],{type:"application/pdf"})}
@@ -172,8 +184,8 @@ function report(r,L,f){return makePDF(d=>{
   d.box(0,0,595,92,0,"#1463e6");let tx=x0;if(f.img){const k=Math.min(165/f.img.w,62/f.img.h),w=f.img.w*k,h=f.img.h*k;d.box(x0-4,46-h/2-4,w+12,h+8,8,f.img.c);d.img(x0+2,46-h/2,w,h);tx=x0+w+22}d.text(T,tx,46,22,"#ffffff",1);d.text("ReproGaming",tx,66,12,"#d5e5ff");d.text(f.date,x1,46,12,"#ffffff",0,1);
   let y=108;d.box(x0,y,515,54,10,bad.length?"#cf2f36":"#178a42");d.text(verdict(r,L,bad.length),x0+18,y+24,18,"#ffffff",1);
   const fx=fixed(r,L),bf=before(r,L);let ft=bad.length?L.koS+bad.join(", "):fx.length?L.fixed+fx.join(", "):okTxt(r,L);if(d.w(ft,11)>480){while(d.w(ft+"…",11)>480)ft=ft.slice(0,-1);ft+="…"}d.text(ft,x0+18,y+42,11,"#ffffff");
-  y=188;const kv=[[L.con,L.mods[r.model]||L.type[r.type]||L.type[0]]];if(f.name)kv.unshift([L.name,f.name]);
-  for(const[a,b]of kv){d.text(a,x0,y,10,"#5f687e");d.wrap(b,11,310).slice(0,2).forEach((l,i)=>d.text(l,245,y+i*14,11,"#14182a",1));y+=20}
+  y=188;const kv=[[L.con,L.mods[r.model]||L.type[r.type]||L.type[0]]];if(f.name)kv.unshift([L.name,f.name]);if(f.serial)kv.push([L.ser,f.serial]);if(f.shell||f.shellN)kv.push([L.shell,[f.shell,f.shellN].filter(v=>v).join(", ")]);
+  for(const[a,b]of kv){d.text(a,x0,y,10,"#5f687e");const l=d.wrap(b,11,282).slice(0,3);l.forEach((l,i)=>d.text(l,245,y+i*13,11,"#14182a",1));y+=7+l.length*13}
   y+=10;d.text(r.solo?L.one:L.tests,x0,y,14,"#14182a",1);if(bf){d.text(L.before,430,y,9,"#5f687e",0,1);d.text(L.after,x1-4,y,9,"#5f687e",0,1)}y+=8;
   const rw=rows(r,L),rh=r.solo?24:r.px.length||r.ds.length?12.6:15,rb=(rh+7)/2,rz=r.solo?12:rh>13?10.5:9.5;rw.forEach(([a,b,c],i)=>{d.line([[x0,y],[x1,y]],"#dde2ec",.7);d.text(a,x0+4,y+rb,rz);if(bf)d.text(bf[i][0],430,y+rb,rz,C[bf[i][1]],0,1);d.text(b,x1-4,y+rb,rz,C[c],1,1);y+=rh});
   y+=20;const ky=y,mx=r.solo?-324:0;if(!r.solo||r.solo===1||r.solo===4){d.text(L.keys,x0,y,14,"#14182a",1);y+=16;const cx=[x0+4,112,196,250];[L.btn,L.state,L.re,L.endu].forEach((h,i)=>d.text(h,cx[i],y,9,"#5f687e"));y+=6;
@@ -184,7 +196,7 @@ function report(r,L,f){return makePDF(d=>{
   if(!r.solo||r.solo===13){const Z=r.solo?515/191:1,X=i=>(r.solo?x0:364)+(i-1)*5.95*Z,xr=r.solo?x1:x1;my+=12;const ct=r.cart===2?[L.bad,C.ko]:r.cart?[L.good,C.ok]:[L.none,C.no];d.text(L.cartP,X(1),my,10,"#5f687e");d.text(ct[0],x1-4,my,10,ct[1],1,1);const l=pinList(r),z=l[0]==="1/4/5/32";
     for(let i=1;i<33;i++){const on=z?[1,4,5,32].includes(i):l.includes(i);d.box(X(i),my+6,4.4*Z,(on?17:13)*(r.solo?2:1),1,on?(r.cart===2?"#d42f36":"#e08a00"):r.cart?"#6fbf86":"#c5ccda")}
     [1,8,16,24,32].forEach(i=>d.text(String(i),X(i)+2.2*Z,my+(r.solo?52:32),r.solo?9:7,"#5f687e",0,.5));my+=r.solo?54:34}
-  const foot=()=>{d.line([[x0,808],[x1,808]],"#dde2ec",.7);d.text(L.made+"  ·  2.64",x0,823,9,"#7a8294")};
+  const foot=()=>{d.line([[x0,808],[x1,808]],"#dde2ec",.7);d.text(L.made+"  ·  3.0",x0,823,9,"#7a8294")};
   y=Math.max(y,my)+24;
   // cartes cote a cote
   const map=(X,t,l,num,lab)=>{d.text(t,X,y,14,"#14182a",1);const w=132,h=88,Y=y+10;d.box(X,Y,w,h,5,"#14182a");d.box(X+3.5,Y+3.5,w-7,h-7,2,"#e9edf5");
@@ -194,20 +206,31 @@ function report(r,L,f){return makePDF(d=>{
   if(r.px.length)map(x0,L.map,r.px,0,(a,b,k)=>`${a}, ${b} ${k?L.on:L.off}`);
   if(r.ds.length)map(both?x0+262:x0,L.dust,r.ds,1,(a,b,k)=>`${mm(a,240,61)} x ${mm(b,160,41)} mm, ${k?L.large:L.small}`);
   if(r.px.length||r.ds.length)y+=126;
-  if(r.ds.length){d.text(L.dustHint,x0,y-8,8,"#7a8294");y+=12}
+  if(r.ds.length){d.text(L.dustHint,x0,y-8,8,"#7a8294");y+=20}
   if(f.note){let ls=d.wrap(f.note,11,515);if(y+18+Math.min(ls.length,3)*14>800){foot();d.page();y=60}
     d.text(L.note,x0,y,14,"#14182a",1);y+=18;for(const l of ls){if(y>798){foot();d.page();y=60}d.text(l,x0,y,11);y+=14}}
-  foot();return T},f.img)}
+  foot();
+  // photos : deux par ligne, jusqu'a six sur la page
+  if(f.photos.length){d.page();d.text(L.photos,x0,64,18,"#14182a",1);d.text(T+(f.serial?"  ·  "+f.serial:""),x1,64,10,"#5f687e",0,1);
+    const N=f.photos.length,c=N>2?2:1,q=Math.ceil(N/c),W=(515-(c-1)*15)/c,H=(720-(q-1)*15)/q;
+    f.photos.forEach((p,i)=>{const k=Math.min(W/p.w,H/p.h),w=p.w*k,h=p.h*k,X=x0+i%c*(W+15)+(W-w)/2,Y=80+Math.floor(i/c)*(H+15)+(H-h)/2;d.img(X,Y,w,h,i+(f.img?1:0))});foot()}
+  return T},[...(f.img?[f.img]:[]),...f.photos])}
 // --- logo : celui choisi sur ce telephone, sinon celui de depart
 let logoImg=null;
 function getLogo(){try{return localStorage.getItem("reprotest-logo")||LOGO0}catch(e){return LOGO0}}
-function toJpeg(src,max,done){const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const e=x.getImageData(1,1,1,1).data;done({url:c.toDataURL("image/jpeg",.9),w:c.width,h:c.height,c:"#"+[e[0],e[1],e[2]].map(v=>v.toString(16).padStart(2,"0")).join("")})};i.onerror=()=>done(null);i.src=src}
+function toJpeg(src,max,done,ql=.9){const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const e=x.getImageData(1,1,1,1).data;done({url:c.toDataURL("image/jpeg",ql),w:c.width,h:c.height,c:"#"+[e[0],e[1],e[2]].map(v=>v.toString(16).padStart(2,"0")).join("")})};i.onerror=()=>done(null);i.src=src}
 function loadLogo(cb){toJpeg(getLogo(),700,o=>{if(o)logoImg={w:o.w,h:o.h,c:o.c,d:atob(o.url.split(",")[1])};const p=document.getElementById("apercu");if(p&&o)p.src=o.url;cb()})}
 function logoBox(L,cb){const f=$("input",{id:"logo",type:"file",accept:"image/*",className:"file"}),p=$("img",{id:"apercu",alt:L.logo}),z=$("button",{type:"button",className:"soft",textContent:L.resetLogo});
   const kept=()=>{try{return!!localStorage.getItem("reprotest-logo")}catch(e){return false}};z.hidden=!kept();
   f.onchange=()=>{const q=f.files[0];if(!q)return;const u=URL.createObjectURL(q);toJpeg(u,700,o=>{URL.revokeObjectURL(u);if(!o)return;try{localStorage.setItem("reprotest-logo",o.url)}catch(e){}logoImg={w:o.w,h:o.h,c:o.c,d:atob(o.url.split(",")[1])};p.src=o.url;z.hidden=!kept();cb()})};
   z.onclick=()=>{try{localStorage.removeItem("reprotest-logo")}catch(e){}z.hidden=true;loadLogo(cb)};
   return $("div",{className:"logo"},p,$("div",{},$("b",{textContent:L.logo}),$("label",{className:"pick",htmlFor:"logo",textContent:L.setLogo}),f,z,$("small",{textContent:L.logoHint})))}
+// photos : gardees en memoire, jamais envoyees
+let photos=[];
+function photoBox(L,cb){const f=$("input",{id:"photos",type:"file",accept:"image/*",multiple:true,className:"file"}),g=$("div",{className:"ph"}),pick=$("label",{className:"pick",htmlFor:"photos",textContent:L.addPh}),e=$("small",{className:"ko",role:"status"});
+  const show=()=>{g.replaceChildren(...photos.map((p,i)=>$("button",{type:"button",ariaLabel:L.delPh+" "+(i+1),onclick:()=>{photos.splice(i,1);show();cb()}},$("img",{src:p.url,alt:""}),$("span",{textContent:"×"}))));g.hidden=!photos.length;pick.hidden=photos.length>5};
+  f.onchange=async()=>{e.textContent="";for(const q of[...f.files].slice(0,6-photos.length)){const u=URL.createObjectURL(q),o=await new Promise(z=>toJpeg(u,1400,z,.82));URL.revokeObjectURL(u);if(o)photos.push({url:o.url,w:o.w,h:o.h,d:atob(o.url.split(",")[1])});else e.textContent=L.phBad}f.value="";show();cb()};
+  show();return $("div",{className:"logo pht"},$("div",{},$("b",{textContent:L.photos}),g,f,pick,e,$("small",{textContent:L.phHint})))}
 // --- page
 const $=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
 function start(){
@@ -216,9 +239,10 @@ function start(){
   const bad=faults(r,L),T=L.title+(r.id?(L.code==="en"?" #":L.code==="de"?" Nr. ":" n° ")+r.id:"");document.title=T;
   const list=a=>$("ul",{},...a.map(([n,v,c,p])=>$("li",{},n,$("b",{},...(p?[$("span",{className:p[1],textContent:p[0]}),$("span",{className:"no",textContent:"  →  "})]:[]),$("span",{className:c,textContent:v})))));
   const now=new Date(),iso=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(v=>String(v).padStart(2,"0")).join("-");
-  const name=$("input",{id:"nom",value:r.name,autocomplete:"off",maxLength:80}),date=$("input",{id:"date",type:"date",value:iso}),note=$("textarea",{id:"notes",maxLength:1200});
+  const name=$("input",{id:"nom",value:r.name,autocomplete:"off",maxLength:80}),date=$("input",{id:"date",type:"date",value:iso}),note=$("textarea",{id:"notes",maxLength:1200}),ser=$("input",{id:"serie",autocomplete:"off",autocapitalize:"characters",spellcheck:false,maxLength:40}),shell=$("select",{id:"coque"},$("option",{value:"",textContent:L.notSet}),...L.shells.map(v=>$("option",{value:v,textContent:v}))),shellN=$("input",{id:"coque2",autocomplete:"off",maxLength:120,placeholder:L.shellP});
+  photos=[];
   m.append($("h1",{textContent:T}),...(r.model?[$("p",{className:"no",textContent:L.mods[r.model]})]:[]),$("div",{className:"v"+(bad.length?" ko":"")},verdict(r,L,bad.length),$("small",{textContent:bad.length?L.koS+bad.join(", "):fixed(r,L).length?L.fixed+fixed(r,L).join(", "):okTxt(r,L)})),
-    $("h2",{textContent:L.info}),$("label",{},L.name,name),$("label",{},L.date,date),$("label",{},L.note,note),logoBox(L,()=>build()),$("h2",{textContent:L.tests}),list(rows(r,L).map((q,i)=>r.has?[q[0],q[1],q[2],before(r,L)[i]]:q)));
+    $("h2",{textContent:L.info}),$("label",{},L.name,name),$("label",{},L.date,date),$("label",{},L.ser,ser),$("label",{},L.shell,shell),$("label",{},L.shellN,shellN),photoBox(L,()=>build()),$("label",{},L.note,note),logoBox(L,()=>build()),$("h2",{textContent:L.tests}),list(rows(r,L).map((q,i)=>r.has?[q[0],q[1],q[2],before(r,L)[i]]:q)));
   const svg=(t,l,num,lab)=>{const S="http://www.w3.org/2000/svg",v=document.createElementNS(S,"svg");v.setAttribute("viewBox","-6 -6 252 172");v.setAttribute("role","img");v.setAttribute("aria-label",t);
     const add=(q,o,x)=>{const e=document.createElementNS(S,q);for(const k in o)e.setAttribute(k,o[k]);if(x)e.textContent=x;v.append(e)};add("rect",{x:-6,y:-6,width:252,height:172,rx:9,fill:"#14182a"});add("rect",{x:0,y:0,width:240,height:160,rx:2,fill:"#e9edf5"});
     l.forEach(([a,b,k],i)=>{add("circle",{cx:a+.5,cy:b+.5,r:num?(k?5:3.4):3.2,fill:!k===!num?"#d42f36":"#e08a00",stroke:"#fff","stroke-width":1.2});if(num)add("text",{x:a>215?a-7:a+7,y:Math.min(b+3.5,157),"font-size":10,"font-weight":700,fill:"#14182a","text-anchor":a>215?"end":"start"},String(i+1))});
@@ -227,8 +251,8 @@ function start(){
   if(r.ds.length){svg(L.dust,r.ds,1,(a,b,k)=>`${mm(a,240,61)} x ${mm(b,160,41)} mm, ${k?L.large:L.small}`);m.append($("p",{className:"no",textContent:L.dustHint}))}
   const save=$("button",{id:"save",type:"button",textContent:L.save}),view=$("a",{id:"view",textContent:L.view,target:"_blank"});document.body.append($("div",{className:"bar"},$("div",{},view,save)));
   let blob,url,file;
-  const build=()=>{const nn=name.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-").replace(/^-+|-+$/g,"");file="Rapport"+(r.id?"-"+r.id:"")+(nn?"-"+nn:"")+".pdf";const[a,b,c]=(date.value||iso).split("-");blob=report(r,L,{img:logoImg,name:name.value.trim(),note:note.value.trim(),date:L.code==="en"?`${a}-${b}-${c}`:L.code==="de"?`${c}.${b}.${a}`:`${c}/${b}/${a}`});const old=url;url=URL.createObjectURL(blob);view.href=url;if(old)setTimeout(()=>URL.revokeObjectURL(old),60000)};
-  loadLogo(build);build();for(const e of[name,date,note])e.addEventListener("input",build);
+  const build=()=>{const nn=name.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-").replace(/^-+|-+$/g,"");file="Rapport"+(r.id?"-"+r.id:"")+(nn?"-"+nn:"")+".pdf";const[a,b,c]=(date.value||iso).split("-");blob=report(r,L,{img:logoImg,photos,serial:ser.value.trim(),shell:shell.value,shellN:shellN.value.trim(),name:name.value.trim(),note:note.value.trim(),date:L.code==="en"?`${a}-${b}-${c}`:L.code==="de"?`${c}.${b}.${a}`:`${c}/${b}/${a}`});const old=url;url=URL.createObjectURL(blob);view.href=url;if(old)setTimeout(()=>URL.revokeObjectURL(old),60000)};
+  loadLogo(build);build();for(const e of[name,date,note,ser,shell,shellN])e.addEventListener("input",build);
   save.onclick=async()=>{const f=new File([blob],file,{type:"application/pdf"});
     if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
     const a=$("a",{href:url,download:file});document.body.append(a);a.click();a.remove()}}
